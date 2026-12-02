@@ -23,7 +23,7 @@ const path = require('path');
 
 const { runDumpPackage } = require('./cli');
 const { pluginError, rerunSpmUpdate } = require('./diagnostics');
-const { raiseFloor } = require('./manifests');
+const { dumpedIosFloor, raiseFloor } = require('./manifests');
 const { reactPackageDeclarations, reactProductDependencies } = require('./react-descriptor');
 
 const JSI_HEADERS = 'ExpoModulesJSIHeaders';
@@ -494,7 +494,7 @@ function emitDirectPackage({
       productDeps: manifest.products.map((p) => ({ name: p.name, package: manifest.name })),
       spmProductNames: placeholders.map((name) => RN_LIBRARY_PLACEHOLDERS[name].productName),
       partlyProvidedPackages: [],
-      iosDeploymentTarget: manifest.iosDeploymentTarget,
+      iosDeploymentTarget: dumpedIosFloor(manifest),
     },
   };
 }
